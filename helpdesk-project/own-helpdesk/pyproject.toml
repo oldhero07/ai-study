@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "employee-helpdesk-agent"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "fastapi", "uvicorn", "streamlit>=1.40", "httpx",
+  "langgraph", "langchain-groq", "fastmcp",
+  "psycopg[binary]", "pgvector", "fastembed",
+  "python-multipart", "pydantic-settings"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[tool.setuptools.packages.find]
+include = ["helpdesk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
