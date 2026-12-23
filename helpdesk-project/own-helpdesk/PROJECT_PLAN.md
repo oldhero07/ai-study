@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 23 December 2026 • **Current phase:** Phase 2 — chunking verified, PostgreSQL ingestion pending
+**Last updated:** 23 December 2026 • **Current phase:** Phase 2 — ingestion verified, retrieval evaluation pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -145,8 +145,8 @@ Learn: document chunking, embedding dimensions, cosine distance, metadata, retri
 - [x] Create an independently authored section-aware Markdown loader; eight chunks verified.
 - [x] Generate stable document/chunk IDs and metadata. Inspect chunk text before embedding.
 - [x] Download BGE-small locally; verify 384 dimensions and higher similarity for relevant leave text (user terminal).
-- [ ] Run implemented idempotent ingestion against PostgreSQL and verify row count.
-- [ ] Query with the same embedding model; exact cosine ranking first, top-k configurable.
+- [x] Ingestion verified in user terminal: eight policy chunks, all 384 dimensions. Upsert rerun check remains optional.
+- [ ] Exact cosine retrieval implemented in retriever.py; live PostgreSQL query verification pending.
 - [ ] Inspect retrieved source IDs, text and similarity scores for at least five known and three unsupported questions.
 - [ ] Decide evidence sufficiency from labelled examples; no universal score threshold.
 - [ ] Build answer generation with actual source metadata, explicit abstention, and a citation validator.
@@ -282,4 +282,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Phase 2 — preview chunks, then run ingestion. Local Python connects via Docker loopback port 5433; recreate the database container with docker compose up -d db (the persistent volume is retained). Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
+**Start now:** Phase 2 — run `uv run python -m helpdesk.rag.evaluate` and record observed ranking scores. Local Python connects via Docker loopback port 5433. Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
