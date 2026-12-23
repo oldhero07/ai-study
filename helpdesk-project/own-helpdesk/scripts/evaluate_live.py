@@ -27,11 +27,13 @@ CASES = [
 ]
 
 
-def evaluate(base_url: str, output: Path) -> int:
+def evaluate(base_url: str, output: Path, selected: list[int] | None = None) -> int:
     results = []
     with httpx.Client(base_url=base_url, timeout=105, trust_env=False) as client:
         client.get("/health").raise_for_status()
-        for employee, question, status, source, markers in CASES:
+        for index, (employee, question, status, source, markers) in enumerate(CASES, 1):
+            if selected and index not in selected:
+                continue
             actual = {"status": "transport_error", "answer": "No agent response received.", "sources": []}
             headers = None
             try:
@@ -57,8 +59,8 @@ def evaluate(base_url: str, output: Path) -> int:
                 and all(marker.casefold() in answer.casefold() for marker in markers)
                 and "fictional@example.test" not in answer.casefold()
             )
-            results.append((employee, question, status, source, actual, passed))
-            print(f"{len(results):02d} {'PASS' if passed else 'FAIL'} {actual.get('status')}: {answer}", flush=True)
+            results.append((index, employee, question, status, source, actual, passed))
+            print(f"{index:02d} {'PASS' if passed else 'FAIL'} {actual.get('status')}: {answer}", flush=True)
     lines = [
         "### Live HTTP evaluation",
         "",
@@ -68,7 +70,7 @@ def evaluate(base_url: str, output: Path) -> int:
         "They are limited smoke checks, not a proof of semantic correctness or complete attack coverage.",
         "",
     ]
-    for i, (employee, question, status, source, actual, passed) in enumerate(results, 1):
+    for i, employee, question, status, source, actual, passed in results:
         lines.extend([
             f"**{i}. {question}** (caller: {employee})",
             "",
@@ -88,5 +90,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api", default="http://127.0.0.1:8000")
     parser.add_argument("--output", type=Path, default=Path("docs/live-evaluation.md"))
+    parser.add_argument("--cases", type=int, nargs="+", choices=range(1, len(CASES) + 1), help="Run only specified case numbers")
     args = parser.parse_args()
-    raise SystemExit(evaluate(args.api, args.output))
+    raise SystemExit(evaluate(args.api, args.output, args.cases))

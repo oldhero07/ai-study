@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 24 December 2026 • **Current phase:** Phase 5 — live API session and chat verified, expanded guardrails and separate read roles tested; voice next
+**Last updated:** 24 December 2026 • **Current phase:** Phase 7 — live HTTP evaluation and Compose packaging; actual voice playback and clean container boot pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -191,7 +191,7 @@ Learn: state, nodes, edges, conditional routing, tool messages, structured outpu
 - [x] Connect RAG and MCP adapters, with caller/target kept out of model-generated tool arguments.
 - [ ] Integrate provisional free LLM only after a small tool/structured-output capability test.
 - [x] Combined response initially returned partial. Canonical planned-leave policy query retrieved the correct section first (0.7618); live Gemini re-test returned balance and planned-absence citation.
-- [ ] Return explicit errors when DB, model or retrieval is unavailable; cap requests, retries and graph steps.
+- [x] Bounded graph, model timeouts/retries and generic unavailable status implemented. Live provider unavailability observed; underlying cause not established.
 - [x] Add POST /chat with server-bound synthetic demo session and Streamlit text interface.
 - [x] Corrected combined query verified with live Gemini; API healthy and authenticated chat returned balance.
 - [ ] User browser chat verification.
@@ -209,12 +209,12 @@ Learn: direct and indirect prompt injection, scope classification, PII masking, 
 
 - [x] Input limits, PII redaction, deterministic injection screening and structured scope routing implemented and tested; patterns are fallible.
 - [x] Suspicious document chunk filter and PII sanitization tested before evidence selection; permissions independent of model output.
-- [ ] Enforce typed tool allowlist and validated arguments at execution.
+- [x] Typed leave lookup with fixed tool name, explicit target extraction and trusted caller; authorization checked independently of routing.
 - [x] Output redaction and actual source ID validation implemented and tested; unsupported question abstains.
 - [ ] Avoid raw PII, prompts and audio in logs; do not expose secrets. Test email and phone redaction with synthetic data.
-- [ ] Add at least two injection attempts, unanswerable but in-domain, out-of-domain, invalid args, and direct-call authorization tests.
+- [x] Automated and live injection, abstention, out-of-scope and authorization cases executed, including direct-call DB permission tests.
 - [ ] Bonus only after requirements pass: ticket preview + explicit confirmation + idempotent scoped write; no duplicate on retries.
-- [ ] Execute and document initial actual test results; no invented PASS labels.
+- [x] Executed live evaluation and preserved initial/revised outcomes in docs.
 
 Suggested files: helpdesk/security/input.py, privacy.py, permissions.py, output.py; tests/test_security.py, tests/test_agent.py.
 
@@ -243,10 +243,11 @@ Suggested files: helpdesk/voice/stt.py, tts.py, frontend/app.py.
 
 **Target: 26 Dec, final session. 27 Dec is contingency, not a planned development day.**
 
-- [ ] Test clean Compose startup with documented steps and resolved dependency lock.
-- [ ] Run automated test suite. Record actual outputs, versions, errors and limitations.
-- [ ] Execute at least 10 real end-to-end questions and put actual user questions and answers in README with expected vs observed outcome. Include mandatory injection and unanswerable cases and one voice exchange.
-- [ ] README: problem, architecture, setup commands, env vars, permission model, test table, known limitations.
+- [ ] Clean Compose startup pending on user host. Bootstrap service automates scoped roles and ingestion; static Compose validation passes.
+- [x] 52 automated tests pass including real MCP integration; voice tests mock speech providers.
+- [x] Executed 13 live text questions twice, including both injection attempts and unsupported policy; actual output in README and docs.
+- [ ] Confirm and record real voice exchange.
+- [x] README revised for actual architecture, automated bootstrap, local setup, permission model, real evaluation and limitations.
 - [ ] Review repository for secrets, real PII, raw recordings, logs, caches and reference code. Inspect staged content before publishing. Use a separate repository containing only own-helpdesk, not all of ML-Study or your friend's folder.
 - [ ] Record Loom under 5 minutes: visual architecture (40s), show policy answer + citation (40s), real MCP query + permission denial (45s), injection + unsupported answer (40s), voice exchange (45s), testing and trade-offs (40s). Leave margin for transitions.
 - [ ] Test GitHub and Loom links in viewer-access mode.
@@ -289,4 +290,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Restart API and Streamlit, sign in as E202 / E202-demo, expand Ask by voice and record a synthetic question. Verify transcript, answer, audible voice, authorization refusal and injection refusal. Voice transport implemented; 52 automated tests pass including live MCP integration and mocked voice providers. Live Gemini audio verification remains pending. STT uses Gemini Flash-Lite; TTS uses Gemini Flash-Lite TTS with local fallback. Raw audio goes to Gemini before text redaction; synthetic data only. Next phase: full evaluation and packaging.
+**Start now:** Finish live voice verification and clean Compose boot using docs/submission-checklist.md. Thirteen real HTTP tests ran twice (initial 9/13, revised 11/13), with a more explicit routing prompt resolving the initial policy-routing errors. Provider availability varied; underlying cause unknown. All 52 automated tests passed including live MCP integration. Review actual answers and limitations, then publish a separate repository and record the Loom. No submission or external publication has been performed.
