@@ -294,5 +294,5 @@ By the end, explain freely:
 
 ## GitHub publication (24 Dec 2026)
 
-- [x] Published [oldhero07/employee-helpdesk-agent](https://github.com/oldhero07/employee-helpdesk-agent) as a separate public repository on main. Verified exact remote file list (51 files) and commit `7abd68a`. Real .env, caches, friend reference project and internal planning/submission notes were not exported. Publication used a separate clean snapshot, not the parent ML-Study Git history; future local changes must be explicitly synchronized to the published repo.
+- [x] Published [oldhero07/employee-helpdesk-agent](https://github.com/oldhero07/employee-helpdesk-agent) as a separate public repository on main. Verified the cleaned public snapshot (47 files, one `Initial commit`, `831babd`). Extra docs were removed from GitHub; the required evaluation answers remain in README. Local notes remain intact. Real .env, caches, friend reference project and internal planning/submission notes were not exported. Publication used a separate clean snapshot, not the parent ML-Study Git history; future local changes must be explicitly synchronized to the published repo.
 - [ ] Confirm live voice (including audible playback), update public README if needed, record Loom, and submit.
