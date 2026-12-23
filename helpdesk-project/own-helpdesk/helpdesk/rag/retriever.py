@@ -40,7 +40,10 @@ class PolicyRetriever:
         if query_vector.shape != (384,) or not all(isfinite(float(v)) for v in query_vector):
             raise ValueError("Expected a finite 384-dimensional query vector")
 
-        with psycopg.connect(self.settings.database_url) as conn:
+        runtime_url = self.settings.rag_database_url.get_secret_value()
+        if not runtime_url:
+            raise ValueError("RAG_DATABASE_URL must be configured for read-only retrieval")
+        with psycopg.connect(runtime_url) as conn:
             register_vector(conn)
             with conn.cursor() as cur:
                 # <=> is cosine distance. Smaller distance means a closer match.

@@ -39,3 +39,16 @@ def test_runtime_role_cannot_select_employee_table():
             with conn.cursor() as cur:
                 cur.execute("SELECT * FROM public.employees")
         conn.rollback()
+
+
+def test_policy_reader_cannot_access_employee_records_or_modify_policies():
+    settings = MCPSettings()
+    with psycopg.connect(settings.rag_database_url.get_secret_value()) as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT count(*) FROM public.policy_chunks")
+            assert cur.fetchone()[0] >= 8
+        for statement in ["SELECT * FROM public.employees", "UPDATE public.policy_chunks SET content=content"]:
+            with pytest.raises(psycopg.errors.InsufficientPrivilege):
+                with conn.cursor() as cur:
+                    cur.execute(statement)
+            conn.rollback()

@@ -51,7 +51,7 @@ RUN_MCP_INTEGRATION=1 uv run pytest
 
 The first query returns 12 annual leave days; the second returns not_available. The CLI caller parameter simulates a synthetic session. The actual MCP tool schema contains no caller argument. The private subprocess receives its principal from the trusted host. The database role has no direct table SELECT permission and executes only the lookup function. This is not real authentication; machine operators with runtime database credentials remain trusted. Keep runtime credentials server-side.
 
-For a clean Compose boot, after the API container is ready run `docker compose exec api python -m helpdesk.mcp_tools.setup_db`. The development MCP password defaults to a placeholder. If overriding it, align MCP_DATABASE_URL (host) and MCP_DB_PASSWORD (Compose); never commit real credentials.
+For a clean Compose boot, after the API container is ready run `docker compose exec api python -m helpdesk.mcp_tools.setup_db`. The setup command also provisions a separate policy-reader role. The development MCP password defaults to a placeholder. If overriding it, align MCP_DATABASE_URL (host) and MCP_DB_PASSWORD (Compose); similarly align RAG_DATABASE_URL and RAG_DB_PASSWORD for the policy role. Never commit real credentials.
 
 ## Text-agent test
 
@@ -63,3 +63,5 @@ uv run streamlit run frontend/app.py
 ```
 
 Open http://localhost:8501. Synthetic demo accounts use codes of the form E202-demo (e.g. E201-demo for the Product manager). This is a publicly documented simulation only — not production authentication. The server issues a temporary opaque session token and derives the caller from it, never from chat input. Sessions expire or end on logout/restart. Keep this demo local and use only fictional data.
+
+The policy-reader role can only read policy_chunks, not employee records or write policies. Input and output use pattern-based PII masking; suspicious policy passages are excluded before model evidence selection. These are limited safeguards, not proof of immunity to all injections or PII disclosure.

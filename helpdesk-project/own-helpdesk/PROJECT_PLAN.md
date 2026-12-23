@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 24 December 2026 • **Current phase:** Phase 4 — all five live graph cases verified; API and Streamlit started separately, simultaneous connectivity check pending
+**Last updated:** 24 December 2026 • **Current phase:** Phase 5 — live API session and chat verified, expanded guardrails and separate read roles tested; voice next
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -169,7 +169,8 @@ Learn: host vs client vs server, tool schemas, discovery/invocation, transport (
 - [x] Enforced self/direct-report access in the database lookup function; validated IDs and types.
 - [ ] Establish server-side demo identity; do not treat the user's prompt as authentication.
 - [x] MCP employee reader can execute only the scoped lookup function and cannot SELECT employees directly.
-- [ ] Add separate retrieval and optional ticket-write runtime roles.
+- [x] Separate policy-reader role tested: cannot select employee records or modify policy chunks.
+- [ ] Optional ticket-write role only if bonus is pursued.
 - [x] Private stdio subprocess gets principal from trusted host environment, not tool arguments.
 - [ ] Bind principal to verified demo API session during integration; CLI caller flag is simulation only.
 - [x] All five real MCP authorization cases passed, plus direct table SELECT denied for runtime role. Total 25 tests passed with integration enabled.
@@ -192,7 +193,8 @@ Learn: state, nodes, edges, conditional routing, tool messages, structured outpu
 - [x] Combined response initially returned partial. Canonical planned-leave policy query retrieved the correct section first (0.7618); live Gemini re-test returned balance and planned-absence citation.
 - [ ] Return explicit errors when DB, model or retrieval is unavailable; cap requests, retries and graph steps.
 - [x] Add POST /chat with server-bound synthetic demo session and Streamlit text interface.
-- [ ] Run live UI smoke test and corrected combined query.
+- [x] Corrected combined query verified with live Gemini; API healthy and authenticated chat returned balance.
+- [ ] User browser chat verification.
 - [x] User live policy, employee, cross-record denial and out-of-domain tests passed. Combined initially partial. 37 automated tests pass including API sessions and real MCP integration.
 
 Suggested files: helpdesk/agent/state.py, graph.py, prompts.py, provider.py; helpdesk/api.py.
@@ -205,10 +207,10 @@ Suggested files: helpdesk/agent/state.py, graph.py, prompts.py, provider.py; hel
 
 Learn: direct and indirect prompt injection, scope classification, PII masking, authorization vs model instructions, groundedness. Read OWASP security guidance; revisit Week 7.
 
-- [ ] Add input limits/validation, PII redaction, injection screening, and HR/IT scope check. Treat detection as fallible.
-- [ ] Treat retrieved documents and tool results as untrusted data. Filter suspicious snippets; keep permissions independent of content.
+- [x] Input limits, PII redaction, deterministic injection screening and structured scope routing implemented and tested; patterns are fallible.
+- [x] Suspicious document chunk filter and PII sanitization tested before evidence selection; permissions independent of model output.
 - [ ] Enforce typed tool allowlist and validated arguments at execution.
-- [ ] Redact sensitive output, confirm source IDs are real and actually retrieved, abstain if unsupported.
+- [x] Output redaction and actual source ID validation implemented and tested; unsupported question abstains.
 - [ ] Avoid raw PII, prompts and audio in logs; do not expose secrets. Test email and phone redaction with synthetic data.
 - [ ] Add at least two injection attempts, unanswerable but in-domain, out-of-domain, invalid args, and direct-call authorization tests.
 - [ ] Bonus only after requirements pass: ticket preview + explicit confirmation + idempotent scoped write; no duplicate on retries.
@@ -287,4 +289,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Combined query verified; run `uv run uvicorn helpdesk.api:app --port 8000` and `uv run streamlit run frontend/app.py` in separate terminals. Open localhost:8501, use E202 / E202-demo, and test chat.
+**Start now:** Sign into the Streamlit UI as E202 / E202-demo. Verify text chat, direct injection refusals and unsupported policy. Expanded guardrail suite plus live DB roles: 46 passed. Then integrate voice.

@@ -8,3 +8,4 @@ class MCPSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: SecretStr  # bootstrap/migration only
     mcp_database_url: SecretStr  # narrow runtime role
+    rag_database_url: SecretStr  # separate policy retrieval role

@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from helpdesk.rag.chunks import PolicyChunk, load_policies
@@ -13,6 +14,7 @@ POLICY_DIR = Path(__file__).resolve().parents[2] / "data" / "policies"
 class IngestSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: str
+    rag_database_url: SecretStr = SecretStr("")
     embedding_model: str = "BAAI/bge-small-en-v1.5"
 
 

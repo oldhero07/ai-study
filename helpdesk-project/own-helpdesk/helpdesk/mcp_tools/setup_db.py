@@ -7,6 +7,7 @@ from psycopg.conninfo import conninfo_to_dict
 from helpdesk.mcp_tools.settings import MCPSettings
 
 ROLE = "helpdesk_employee_reader"
+RAG_ROLE = "helpdesk_policy_reader"
 
 FUNCTION_SQL = """
 CREATE OR REPLACE FUNCTION public.read_leave_for_principal(
@@ -36,6 +37,9 @@ def setup(settings: MCPSettings) -> None:
     runtime = conninfo_to_dict(settings.mcp_database_url.get_secret_value())
     if runtime.get("user") != ROLE or not runtime.get("password"):
         raise ValueError("Use the dedicated helpdesk_employee_reader role with a local password")
+    rag_runtime = conninfo_to_dict(settings.rag_database_url.get_secret_value())
+    if rag_runtime.get("user") != RAG_ROLE or not rag_runtime.get("password"):
+        raise ValueError("Use the dedicated helpdesk_policy_reader role with a local password")
     with psycopg.connect(settings.database_url.get_secret_value()) as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (ROLE,))
@@ -44,6 +48,15 @@ def setup(settings: MCPSettings) -> None:
                     sql.SQL("CREATE ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD {}")
                     .format(sql.Identifier(ROLE), sql.Literal(runtime["password"]))
                 )
+            cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (RAG_ROLE,))
+            if not cur.fetchone():
+                cur.execute(
+                    sql.SQL("CREATE ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD {}")
+                    .format(sql.Identifier(RAG_ROLE), sql.Literal(rag_runtime["password"]))
+                )
+            cur.execute(sql.SQL("REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {}").format(sql.Identifier(RAG_ROLE)))
+            cur.execute(sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(sql.Identifier(RAG_ROLE)))
+            cur.execute(sql.SQL("GRANT SELECT ON public.policy_chunks TO {}").format(sql.Identifier(RAG_ROLE)))
             cur.execute(FUNCTION_SQL)
             cur.execute("REVOKE ALL ON FUNCTION public.read_leave_for_principal(text,text,text) FROM PUBLIC")
             cur.execute(sql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(sql.Identifier(ROLE)))
@@ -54,4 +67,4 @@ def setup(settings: MCPSettings) -> None:
 
 if __name__ == "__main__":
     setup(MCPSettings())
-    print("Employee lookup function and constrained runtime role are ready.")
+    print("Employee lookup function and constrained employee/policy roles are ready.")
