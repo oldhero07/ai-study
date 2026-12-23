@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 23 December 2026 • **Current phase:** project scaffold (created), setup verification (pending)
+**Last updated:** 23 December 2026 • **Current phase:** Phase 2 — chunking verified, PostgreSQL ingestion pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -109,9 +109,10 @@ Implementation references (use docs matching the installed package versions):
 - [x] Select stack and define use cases, permissions, and synthetic data.
 - [x] Create original project directory, API/UI scaffold, schema, policies, Compose file and dependency manifest.
 - [x] Static parse check of Python, TOML and Compose YAML.
-- [ ] Install Python 3.12 and dependencies (workspace network blocked download; use normal Mac terminal).
-- [ ] Install/start Docker Desktop if unavailable.
-- [ ] Test API health, UI connection, and database bootstrap.
+- [x] Install Python 3.12 and dependencies (verified in user terminal).
+- [x] Install/start Docker Desktop (verified in user terminal).
+- [x] Verify database bootstrap and initial API unit test.
+- [ ] Verify running API and Streamlit connectivity.
 - [ ] Get free-tier API key and test provider availability without transmitting real employee data.
 
 From the ML-Study root:
@@ -141,10 +142,10 @@ Then inspect tables and run `SELECT * FROM leave_balances;`. The initial default
 
 Learn: document chunking, embedding dimensions, cosine distance, metadata, retrieval vs. generation. Revisit Week 6, FastEmbed and pgvector quickstarts.
 
-- [ ] Create an independently authored section-aware Markdown loader; keep meaningful section headings.
-- [ ] Generate stable document/chunk IDs and metadata. Inspect chunk text before embedding.
-- [ ] Download BGE-small locally; verify a vector has 384 dimensions.
-- [ ] Embed the chunks and store them in policy_chunks. Make ingestion idempotent.
+- [x] Create an independently authored section-aware Markdown loader; eight chunks verified.
+- [x] Generate stable document/chunk IDs and metadata. Inspect chunk text before embedding.
+- [x] Download BGE-small locally; verify 384 dimensions and higher similarity for relevant leave text (user terminal).
+- [ ] Run implemented idempotent ingestion against PostgreSQL and verify row count.
 - [ ] Query with the same embedding model; exact cosine ranking first, top-k configurable.
 - [ ] Inspect retrieved source IDs, text and similarity scores for at least five known and three unsupported questions.
 - [ ] Decide evidence sufficiency from labelled examples; no universal score threshold.
@@ -281,4 +282,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Phase 1 runtime checkpoint, then Phase 2. Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
+**Start now:** Phase 2 — preview chunks, then run ingestion. Local Python connects via Docker loopback port 5433; recreate the database container with docker compose up -d db (the persistent volume is retained). Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
