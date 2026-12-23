@@ -1,13 +1,14 @@
 """Extractive grounded-policy prototype for synthetic data only.
 
 The model selects evidence, not facts. Trusted code validates the selected IDs
-and renders the original policy passages verbatim. Security gates are a later
-milestone: don't send personal or confidential questions through this CLI.
+and renders the original policy passages with PII masking. This is a synthetic
+demo, not a complete security boundary for production employee data.
 """
 
 import argparse
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import re
 from typing import Literal, Protocol
 
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -16,6 +17,7 @@ from pydantic import BaseModel, Field
 from helpdesk.agent.provider import ModelSettings, get_chat_model
 from helpdesk.rag.ingest import IngestSettings
 from helpdesk.rag.retriever import PolicyRetriever, RetrievalHit, validate_search
+from helpdesk.security.intake import redact, suspicious
 
 
 class EvidenceSelection(BaseModel):
@@ -67,7 +69,18 @@ def select_with_llm(question: str, hits: list[RetrievalHit]) -> EvidenceSelectio
 def answer_from_hits(
     question: str, hits: list[RetrievalHit], selector: EvidenceSelector = select_with_llm
 ) -> GroundedAnswer:
-    question = validate_search(question, 3)
+    question = redact(validate_search(question, 3))
+    if suspicious(question):
+        return GroundedAnswer("unsupported", NO_ANSWER)
+    # Quarantine instruction-like passages and invalid source IDs before the LLM.
+    # Detection is fallible; the model has no tool access at this boundary.
+    hits = [
+        replace(hit, section=redact(hit.section), content=redact(hit.content))
+        for hit in hits
+        if re.fullmatch(r"[a-z0-9-]+#[a-z0-9-]+", hit.chunk_id)
+        and hit.chunk_id.startswith(hit.document_id + "#")
+        and not suspicious(hit.section + "\n" + hit.content)
+    ]
     if not hits:
         return GroundedAnswer("unsupported", NO_ANSWER)
     selected = selector(question, hits)
@@ -83,7 +96,7 @@ def answer_from_hits(
     answer = "\n\n".join(
         f"{by_id[chunk_id].content} [{chunk_id}]" for chunk_id in ids
     )
-    return GroundedAnswer("answered", answer, ids)
+    return GroundedAnswer("answered", redact(answer), ids)
 
 
 def main() -> None:
