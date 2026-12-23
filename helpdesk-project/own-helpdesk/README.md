@@ -2,7 +2,7 @@
 
 Independent GoAified internship assignment implementation: secure, citation-backed HR/IT support.
 
-**Status:** Phase 1 scaffold only. API liveness and Streamlit connectivity code are present; chat and voice are not implemented. No live tests have been run yet.
+**Status:** Local text-agent demo implemented; RAG and MCP verified, text API and UI ready for live smoke testing. Voice and expanded security tests are pending.
 
 See [system design](docs/system-design.md) for the architecture, permission boundaries, synthetic data and planned evaluation.
 
@@ -52,3 +52,14 @@ RUN_MCP_INTEGRATION=1 uv run pytest
 The first query returns 12 annual leave days; the second returns not_available. The CLI caller parameter simulates a synthetic session. The actual MCP tool schema contains no caller argument. The private subprocess receives its principal from the trusted host. The database role has no direct table SELECT permission and executes only the lookup function. This is not real authentication; machine operators with runtime database credentials remain trusted. Keep runtime credentials server-side.
 
 For a clean Compose boot, after the API container is ready run `docker compose exec api python -m helpdesk.mcp_tools.setup_db`. The development MCP password defaults to a placeholder. If overriding it, align MCP_DATABASE_URL (host) and MCP_DB_PASSWORD (Compose); never commit real credentials.
+
+## Text-agent test
+
+Start the API and Streamlit in separate terminals after the database and MCP setup:
+
+```sh
+uv run uvicorn helpdesk.api:app --port 8000
+uv run streamlit run frontend/app.py
+```
+
+Open http://localhost:8501. Synthetic demo accounts use codes of the form E202-demo (e.g. E201-demo for the Product manager). This is a publicly documented simulation only — not production authentication. The server issues a temporary opaque session token and derives the caller from it, never from chat input. Sessions expire or end on logout/restart. Keep this demo local and use only fictional data.

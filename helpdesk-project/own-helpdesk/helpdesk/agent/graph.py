@@ -123,10 +123,13 @@ def build_graph(deps: Dependencies):
     async def policy(state: AgentState) -> dict:
         question = state["sanitized_question"]
         if state["route"].intent == "combined":
-            query = state["route"].policy_query.strip()
-            if not query or suspicious(query):
-                return {"policy": GroundedAnswer("unsupported", "I could not determine the applicable policy.")}
-            question = redact(query)
+            # The model's rewritten question can still sound employee-specific.
+            # Use a bounded, general policy query for our supported leave use case.
+            question = (
+                "What is the sick leave policy and when must employees notify their manager and HR?"
+                if state["route"].leave_type == "sick"
+                else "What are the advance notice and manager approval requirements for planned annual leave?"
+            )
         return {"policy": await asyncio.to_thread(deps.policy, question)}
 
     def compose(state: AgentState) -> dict:

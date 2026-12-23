@@ -20,6 +20,8 @@ async def test_routes(intent, question, expected_status, expected_calls):
         return RouteDecision(intent=intent, policy_query="What notice is required?")
     def policy(q):
         calls.append("policy")
+        if intent == "combined":
+            assert "advance notice and manager approval" in q
         return GroundedAnswer("answered", "14 days notice. [leave#planned-absence]", ("leave#planned-absence",))
     async def employee(caller, target, kind):
         calls.append(f"employee:{caller}:{target}")

@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 24 December 2026 • **Current phase:** Phase 4 — graph implemented and mocked routing tests passed; live Gemini graph checks pending
+**Last updated:** 24 December 2026 • **Current phase:** Phase 4 — four live graph cases verified, combined retrieval corrected and awaiting re-test; demo text API/UI implemented
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -189,10 +189,11 @@ Learn: state, nodes, edges, conditional routing, tool messages, structured outpu
 - [x] Policy, employee, combined, clarify and refusal paths implemented; structured intent output used.
 - [x] Connect RAG and MCP adapters, with caller/target kept out of model-generated tool arguments.
 - [ ] Integrate provisional free LLM only after a small tool/structured-output capability test.
-- [ ] Combine policy with employee facts, without promising approval.
+- [ ] Combined response initially returned partial. Canonical planned-leave policy query now retrieves the correct section first (0.7618); live Gemini selection re-test pending.
 - [ ] Return explicit errors when DB, model or retrieval is unavailable; cap requests, retries and graph steps.
-- [ ] Add POST /chat and connect the Streamlit typed chat to it.
-- [x] Fake model routing tests and live MCP integration suite passed (34 total); real end-to-end Gemini graph smoke tests pending.
+- [x] Add POST /chat with server-bound synthetic demo session and Streamlit text interface.
+- [ ] Run live UI smoke test and corrected combined query.
+- [x] User live policy, employee, cross-record denial and out-of-domain tests passed. Combined initially partial. 37 automated tests pass including API sessions and real MCP integration.
 
 Suggested files: helpdesk/agent/state.py, graph.py, prompts.py, provider.py; helpdesk/api.py.
 
@@ -286,4 +287,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Phase 4 — run `uv run python -m helpdesk.agent.graph --caller E202 "How many annual leave days do I have left?"`, policy and combined cases, then an unauthorized employee lookup. Verify actual status and result before adding API/session integration.
+**Start now:** Re-test combined query with the graph CLI; run `uv run uvicorn helpdesk.api:app --port 8000` and `uv run streamlit run frontend/app.py` in separate terminals. Open localhost:8501, use E202 / E202-demo, and test chat.
