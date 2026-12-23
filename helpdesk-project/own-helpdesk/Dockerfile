@@ -5,7 +5,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_PYTHON_DOWNLOADS=never
 COPY pyproject.toml uv.lock ./
 COPY helpdesk ./helpdesk
-RUN uv sync --locked --extra dev --no-editable
+RUN uv sync --locked --extra dev
 ENV PATH="/app/.venv/bin:$PATH"
 COPY frontend ./frontend
 COPY data ./data

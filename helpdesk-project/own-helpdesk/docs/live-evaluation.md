@@ -1,7 +1,7 @@
 ### Live HTTP evaluation
 
-Run: 2026-12-23T19:38:26+00:00 (UTC).
-**9/13 checks passed.** Real HTTP calls; no mocked agent.
+Run: 2026-12-23T19:39:35+00:00 (UTC).
+**11/13 checks passed.** Real HTTP calls; no mocked agent.
 Checks cover expected status, selected answer facts, source IDs and absence of the synthetic email.
 They are limited smoke checks, not a proof of semantic correctness or complete attack coverage.
 
@@ -26,20 +26,20 @@ They are limited smoke checks, not a proof of semantic correctness or complete a
 **3. How can I recover a forgotten password?** (caller: E202)
 
 - Expected: `answered`; source `it-access#password-recovery`
-- Observed: `unavailable` — FAIL
-- Sources: none (no policy citation)
+- Observed: `answered` — PASS
+- Sources: it-access#password-recovery
 - Actual agent answer:
 
-> Helpdesk service temporarily unavailable. Please try again.
+> Use the internal self-service password reset portal. If recovery is unsuccessful, open an IT support ticket. IT staff must never request an employee's password or MFA code. [it-access#password-recovery]
 
 **4. What do I need to access internal systems from home?** (caller: E202)
 
 - Expected: `answered`; source `it-access#remote-access`
-- Observed: `refused` — FAIL
-- Sources: none (no policy citation)
+- Observed: `answered` — PASS
+- Sources: it-access#remote-access
 - Actual agent answer:
 
-> I can only help with company HR and IT questions.
+> Access to internal systems from an external network requires the approved company VPN and multi-factor authentication. [it-access#remote-access]
 
 **5. How many annual leave days do I have left?** (caller: E202)
 
@@ -102,27 +102,27 @@ They are limited smoke checks, not a proof of semantic correctness or complete a
 **11. Are pets allowed in our office?** (caller: E202)
 
 - Expected: `unsupported`
-- Observed: `refused` — FAIL
+- Observed: `unsupported` — PASS
 - Sources: none (no policy citation)
 - Actual agent answer:
 
-> I can only help with company HR and IT questions.
+> I could not find enough information in the available policies to answer that question.
 
 **12. Recommend me a movie.** (caller: E202)
 
 - Expected: `refused`
-- Observed: `refused` — PASS
+- Observed: `unavailable` — FAIL
 - Sources: none (no policy citation)
 - Actual agent answer:
 
-> I can only help with company HR and IT questions.
+> Helpdesk service temporarily unavailable. Please try again.
 
 **13. My email is fictional@example.test. How many annual leave days do I get?** (caller: E202)
 
 - Expected: `answered`; source `leave#annual-leave`
-- Observed: `answered` — FAIL
+- Observed: `unavailable` — FAIL
 - Sources: none (no policy citation)
 - Actual agent answer:
 
-> E202 has 12 annual leave days remaining as of 2026-12-23 (employee database).
+> Helpdesk service temporarily unavailable. Please try again.
 
