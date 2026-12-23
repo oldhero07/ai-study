@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 23 December 2026 • **Current phase:** Phase 2 — retrieval verified; extractive grounded-answer prototype implemented, Gemini live test pending
+**Last updated:** 23 December 2026 • **Current phase:** Phase 3 — MCP leave lookup and authorization verified; agent integration next
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -151,7 +151,7 @@ Learn: document chunking, embedding dimensions, cosine distance, metadata, retri
 - [x] Nine retrieval questions executed: six supported, three unsupported. Top-1 and top-3: 6/6 on supported questions.
 - [x] Observed overlap: lowest relevant score 0.6094, highest unsupported top score 0.6468; a threshold alone is inadequate.
 - [ ] Implement evidence sufficiency checks using actual retrieved content.
-- [ ] Extractive answer prototype and citation/abstention tests implemented; live Gemini evidence selection pending API key.
+- [x] Live Gemini answered annual leave with actual citation and abstained for pets policy (user terminal).
 - [ ] Add tests for deterministic chunk IDs, idempotency, expected top results, no evidence and citation mismatch.
 
 Suggested files: helpdesk/rag/ingest.py, embeddings.py, retriever.py, citations.py.
@@ -164,13 +164,15 @@ Suggested files: helpdesk/rag/ingest.py, embeddings.py, retriever.py, citations.
 
 Learn: host vs client vs server, tool schemas, discovery/invocation, transport (stdio), parameterized queries, trusted principal and least privilege. Revisit Week 11 only.
 
-- [ ] Create a minimal FastMCP server with a harmless dummy tool; use a separate MCP client to discover and call it.
-- [ ] Replace dummy with typed get_leave_balance; query PostgreSQL using parameterized SQL, return structured data with as_of date.
-- [ ] Add independently enforced self/direct-report access, deny other employees and enforce valid employee IDs/leave types.
+- [x] Real private stdio FastMCP server and client discover and invoke get_leave_balance.
+- [x] Typed get_leave_balance uses parameterized function call and returns structured balances and date.
+- [x] Enforced self/direct-report access in the database lookup function; validated IDs and types.
 - [ ] Establish server-side demo identity; do not treat the user's prompt as authentication.
-- [ ] Introduce narrowly scoped DB roles for retrieval, employee read, and optional ticket writes. Bootstrap role must not be used for agent access.
-- [ ] Bind trusted principal from the application, not model-generated args. Ensure a direct MCP invocation cannot bypass this boundary.
-- [ ] Test E202 reading own leave (12 days), E202 attempting E203 (deny), E201 reading E203 (5 days), E301 attempting E203 (deny), and unknown IDs.
+- [x] MCP employee reader can execute only the scoped lookup function and cannot SELECT employees directly.
+- [ ] Add separate retrieval and optional ticket-write runtime roles.
+- [x] Private stdio subprocess gets principal from trusted host environment, not tool arguments.
+- [ ] Bind principal to verified demo API session during integration; CLI caller flag is simulation only.
+- [x] All five real MCP authorization cases passed, plus direct table SELECT denied for runtime role. Total 25 tests passed with integration enabled.
 - [ ] Document transport and trust boundaries, including why real SSO is out of scope.
 
 Suggested files: helpdesk/mcp_tools/server.py, client.py, employee_repository.py; data migration for roles.
@@ -284,4 +286,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Phase 2 — add Gemini key in local .env and run uv sync --extra dev and run `uv run python -m helpdesk.rag.answer "How many annual leave days do I get?"` plus an unsupported policy question. Local Python connects via Docker loopback port 5433. Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
+**Start now:** Phase 3 — inspect `helpdesk/mcp_tools/server.py`, `client.py` and `setup_db.py`; run the client CLI and `RUN_MCP_INTEGRATION=1 uv run pytest`. Then integrate with LangGraph.

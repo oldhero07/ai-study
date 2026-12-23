@@ -38,3 +38,17 @@ The .env.example contains placeholders, not keys. Provider integration is pendin
 - [ ] Voice parity
 - [ ] Confirmed mock ticket creation
 - [ ] Actual README test answers and Loom
+
+## MCP development checkpoint
+
+After starting the database, initialize the scoped employee lookup function:
+```sh
+uv run python -m helpdesk.mcp_tools.setup_db
+uv run python -m helpdesk.mcp_tools.client --caller E202 --employee E202
+uv run python -m helpdesk.mcp_tools.client --caller E202 --employee E203
+RUN_MCP_INTEGRATION=1 uv run pytest
+```
+
+The first query returns 12 annual leave days; the second returns not_available. The CLI caller parameter simulates a synthetic session. The actual MCP tool schema contains no caller argument. The private subprocess receives its principal from the trusted host. The database role has no direct table SELECT permission and executes only the lookup function. This is not real authentication; machine operators with runtime database credentials remain trusted. Keep runtime credentials server-side.
+
+For a clean Compose boot, after the API container is ready run `docker compose exec api python -m helpdesk.mcp_tools.setup_db`. The development MCP password defaults to a placeholder. If overriding it, align MCP_DATABASE_URL (host) and MCP_DB_PASSWORD (Compose); never commit real credentials.
