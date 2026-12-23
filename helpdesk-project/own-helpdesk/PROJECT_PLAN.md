@@ -291,3 +291,8 @@ By the end, explain freely:
 - What exact test demonstrated each requirement? What would you improve?
 
 **Start now:** Finish live voice verification using docs/submission-checklist.md; clean Compose boot and container tests have passed. Thirteen real HTTP tests ran twice (initial 9/13, revised 11/13), with a more explicit routing prompt resolving the initial policy-routing errors. Targeted retry passed 1/2: case 13 recovered; unrelated movie request (passed in initial run) remained unavailable. Underlying cause unknown. All 52 automated tests passed including live MCP integration. Review actual answers and limitations, then publish a separate repository and record the Loom. No submission or external publication has been performed.
+
+## GitHub publication (24 Dec 2026)
+
+- [x] Published [oldhero07/employee-helpdesk-agent](https://github.com/oldhero07/employee-helpdesk-agent) as a separate public repository on main. Verified exact remote file list (51 files) and commit `7abd68a`. Real .env, caches, friend reference project and internal planning/submission notes were not exported. Publication used a separate clean snapshot, not the parent ML-Study Git history; future local changes must be explicitly synchronized to the published repo.
+- [ ] Confirm live voice (including audible playback), update public README if needed, record Loom, and submit.

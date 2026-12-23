@@ -10,8 +10,8 @@ Original GoAified assignment: RAG with actual sources, real MCP/Postgres employe
 - [x] Start a fresh isolated Compose project: `docker compose -p helpdesk-verify up --build -d`.
 - [x] Inspect `docker compose -p helpdesk-verify ps -a` and `docker compose -p helpdesk-verify logs bootstrap`. Bootstrap must exit 0; API and UI must be up. Confirm API health, then execute `docker compose -p helpdesk-verify exec -e RUN_MCP_INTEGRATION=1 api pytest -q`.
 - [ ] Review the README actual answers and limitations. If provider behavior differs during demo, report the observed result rather than inventing a pass.
-- [ ] Publish only the own-helpdesk project as a separate repo, not the parent ML-Study repository or the friend's code. Audit staged file names, .env exclusion, recordings, DB dumps, caches and keys. No actual API keys in Git history.
-- [ ] Validate the GitHub link in a signed-out/incognito viewer.
+- [x] Published only the own-helpdesk project as a separate repo, not the parent ML-Study repository or the friend's code. Audit staged file names, .env exclusion, recordings, DB dumps, caches and keys. No actual API keys in Git history.
+- [x] GitHub API confirms the repository is public; exact remote file list and main commit verified. Link: https://github.com/oldhero07/employee-helpdesk-agent
 
 **Clean-deployment evidence (24 Dec):** fresh volumes, 94.7 s build, bootstrap exit 0, eight policy chunks, DB/API healthy and UI started. In-container MCP-enabled suite: 52 passed in 5.63 s. Live UI/voice exchange still requires verification.
 
