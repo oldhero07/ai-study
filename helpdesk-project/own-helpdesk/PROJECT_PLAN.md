@@ -227,12 +227,12 @@ Suggested files: helpdesk/security/input.py, privacy.py, permissions.py, output.
 Learn: transcription, WAV audio, text channel reuse, TTS playback. Revisit Week 12 only if needed.
 
 - [ ] Test STT and TTS availability on free plan using non-sensitive synthetic inputs.
-- [ ] Build push-to-talk with Streamlit audio_input and audio playback; no realtime duplex necessary.
-- [ ] Send audio to FastAPI with format/length limits, then transcribe.
-- [ ] Feed normalized transcript through exact same guarded text function.
-- [ ] Return checked text, actual sources and synthesized checked audio; no raw model response sent to TTS.
-- [ ] Show transcripts, actual citations, response status; prevent duplicate requests on UI reruns.
-- [ ] Add voice success and voice injection/refusal tests; handle mic denial and provider errors.
+- [x] Build push-to-talk with Streamlit audio_input and audio playback; no realtime duplex necessary.
+- [x] Send audio to FastAPI with format/length limits, then transcribe.
+- [x] Feed normalized transcript through exact same guarded text function.
+- [x] Return checked text, actual sources and synthesized checked audio; no raw model response sent to TTS.
+- [x] Show transcripts, actual citations, response status; prevent duplicate requests on UI reruns.
+- [x] Add mocked voice transport/refusal tests and provider error handling. Mic permission and audible playback need live browser testing.
 - [ ] Make interface simple, legible, professional, without a separate frontend stack.
 
 Suggested files: helpdesk/voice/stt.py, tts.py, frontend/app.py.
@@ -289,4 +289,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Sign into the Streamlit UI as E202 / E202-demo. Verify text chat, direct injection refusals and unsupported policy. Expanded guardrail suite plus live DB roles: 46 passed. Then integrate voice.
+**Start now:** Restart API and Streamlit, sign in as E202 / E202-demo, expand Ask by voice and record a synthetic question. Verify transcript, answer, audible voice, authorization refusal and injection refusal. Voice transport implemented; 52 automated tests pass including live MCP integration and mocked voice providers. Live Gemini audio verification remains pending. STT uses Gemini Flash-Lite; TTS uses Gemini Flash-Lite TTS with local fallback. Raw audio goes to Gemini before text redaction; synthetic data only. Next phase: full evaluation and packaging.
