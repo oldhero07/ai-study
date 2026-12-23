@@ -1,3 +1,9 @@
+x-runtime-environment: &runtime-environment
+  MCP_DATABASE_URL: postgresql://helpdesk_employee_reader:${MCP_DB_PASSWORD:-mcp_local_change_me}@db:5432/${POSTGRES_DB:-helpdesk}
+  RAG_DATABASE_URL: postgresql://helpdesk_policy_reader:${RAG_DB_PASSWORD:-rag_local_change_me}@db:5432/${POSTGRES_DB:-helpdesk}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+  FASTEMBED_CACHE_PATH: /model-cache
+
 services:
   db:
     image: pgvector/pgvector:pg16
@@ -16,26 +22,58 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
-  api:
+
+  # One-time privileged setup. The API never receives the database owner DSN.
+  bootstrap:
     build: .
-    env_file: .env
+    command: ["sh", "-c", "python -m helpdesk.mcp_tools.setup_db && python -m helpdesk.rag.ingest"]
     environment:
+      <<: *runtime-environment
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-helpdesk}
-      MCP_DATABASE_URL: postgresql://helpdesk_employee_reader:${MCP_DB_PASSWORD:-mcp_local_change_me}@db:5432/${POSTGRES_DB:-helpdesk}
-      RAG_DATABASE_URL: postgresql://helpdesk_policy_reader:${RAG_DB_PASSWORD:-rag_local_change_me}@db:5432/${POSTGRES_DB:-helpdesk}
-    ports:
-      - "127.0.0.1:8000:8000"
+    volumes:
+      - model_cache:/model-cache
     depends_on:
       db:
         condition: service_healthy
+
+  api:
+    build: .
+    environment:
+      <<: *runtime-environment
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      STT_MODEL: ${STT_MODEL:-gemini-3.5-flash-lite}
+      TTS_MODEL: ${TTS_MODEL:-gemini-3.8-flash-lite-tts}
+      TTS_PROVIDER: ${TTS_PROVIDER:-gemini}
+      TTS_VOICE: ${TTS_VOICE:-Kore}
+    volumes:
+      - model_cache:/model-cache
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
   ui:
     build: .
-    command: ["streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    command: ["streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--browser.gatherUsageStats=false"]
     environment:
       API_BASE_URL: http://api:8000
     ports:
       - "127.0.0.1:8501:8501"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+
 volumes:
   db_data:
+  model_cache:

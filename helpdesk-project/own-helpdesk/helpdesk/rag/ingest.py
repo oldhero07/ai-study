@@ -13,12 +13,14 @@ POLICY_DIR = Path(__file__).resolve().parents[2] / "data" / "policies"
 
 class IngestSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
-    database_url: str
+    database_url: str = ""  # writable owner DSN is only needed for ingestion
     rag_database_url: SecretStr = SecretStr("")
     embedding_model: str = "BAAI/bge-small-en-v1.5"
 
 
 def ingest(chunks: list[PolicyChunk], settings: IngestSettings) -> int:
+    if not settings.database_url:
+        raise ValueError("DATABASE_URL is required for policy ingestion.")
     import psycopg
     from fastembed import TextEmbedding
     from pgvector.psycopg import register_vector

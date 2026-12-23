@@ -34,6 +34,8 @@ $$;
 
 
 def setup(settings: MCPSettings) -> None:
+    if not settings.database_url.get_secret_value():
+        raise ValueError("DATABASE_URL is required for database bootstrap.")
     runtime = conninfo_to_dict(settings.mcp_database_url.get_secret_value())
     if runtime.get("user") != ROLE or not runtime.get("password"):
         raise ValueError("Use the dedicated helpdesk_employee_reader role with a local password")
