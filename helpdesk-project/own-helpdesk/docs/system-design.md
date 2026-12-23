@@ -26,7 +26,7 @@ flowchart TD
  TTS --> U
 ```
 
-Both text and transcribed voice enter the same guarded orchestration function. Never synthesize an unchecked answer. Streamlit never queries employee data directly. Text, RAG, MCP, guarded routing and the voice transport are implemented; live audio verification and clean Compose boot remain pending.
+Both text and transcribed voice enter the same guarded orchestration function. Never synthesize an unchecked answer. Streamlit never queries employee data directly. Text, RAG, MCP, guarded routing and the voice transport are implemented; clean Compose boot and integration tests are verified; live audio verification remains pending.
 
 ## Graph and data flow
 

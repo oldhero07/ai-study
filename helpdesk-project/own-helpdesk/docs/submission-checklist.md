@@ -6,12 +6,14 @@ Original GoAified assignment: RAG with actual sources, real MCP/Postgres employe
 
 - [ ] Confirm a real microphone exchange (E202 asks for annual leave balance; see the transcript and play audible response).
 - [ ] Confirm voice access denial and injection refusal. If speech fails, fix/check provider availability before claiming voice is complete.
-- [ ] Stop the local API and Streamlit (Ctrl+C in each terminal). Stop the current DB with `docker compose stop db` (no deletion).
-- [ ] Start a fresh isolated Compose project: `docker compose -p helpdesk-verify up --build -d`.
-- [ ] Inspect `docker compose -p helpdesk-verify ps -a` and `docker compose -p helpdesk-verify logs bootstrap`. Bootstrap must exit 0; API and UI must be up. Confirm API health and browser chat, then execute `docker compose -p helpdesk-verify exec -e RUN_MCP_INTEGRATION=1 api pytest -q`.
+- [x] Stop the local API and Streamlit (Ctrl+C in each terminal). Stop the current DB with `docker compose stop db` (no deletion).
+- [x] Start a fresh isolated Compose project: `docker compose -p helpdesk-verify up --build -d`.
+- [x] Inspect `docker compose -p helpdesk-verify ps -a` and `docker compose -p helpdesk-verify logs bootstrap`. Bootstrap must exit 0; API and UI must be up. Confirm API health, then execute `docker compose -p helpdesk-verify exec -e RUN_MCP_INTEGRATION=1 api pytest -q`.
 - [ ] Review the README actual answers and limitations. If provider behavior differs during demo, report the observed result rather than inventing a pass.
 - [ ] Publish only the own-helpdesk project as a separate repo, not the parent ML-Study repository or the friend's code. Audit staged file names, .env exclusion, recordings, DB dumps, caches and keys. No actual API keys in Git history.
 - [ ] Validate the GitHub link in a signed-out/incognito viewer.
+
+**Clean-deployment evidence (24 Dec):** fresh volumes, 94.7 s build, bootstrap exit 0, eight policy chunks, DB/API healthy and UI started. In-container MCP-enabled suite: 52 passed in 5.63 s. Live UI/voice exchange still requires verification.
 
 ## Loom plan (target ~4:20, maximum 5 minutes)
 

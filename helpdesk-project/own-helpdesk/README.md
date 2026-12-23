@@ -56,7 +56,7 @@ docker compose down
 
 The database and embedding cache volumes persist across normal shutdowns. Do not delete volumes unless you intend to discard the demo database. Keep development credentials local; if changing DB passwords, use URL-safe characters and align the host and Compose DSNs. Existing database roles retain their original passwords unless deliberately rotated.
 
-**Verification status:** Compose configuration passes static validation. A clean container build and startup still need verification on a Docker-enabled host.
+**Verification status (24 Dec 2026):** Verified a clean Compose project on macOS Apple Silicon using `docker compose -p helpdesk-verify up --build -d`. Fresh database and model-cache volumes were created; bootstrap exited 0 after provisioning scoped roles and ingesting eight policy chunks. Database and API were healthy, UI started, and all 52 tests passed inside the API container with real MCP integration enabled (5.63 s). Live voice playback still requires manual confirmation.
 
 ## Run locally with uv
 

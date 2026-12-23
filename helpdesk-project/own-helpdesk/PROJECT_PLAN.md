@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 24 December 2026 • **Current phase:** Phase 7 — live HTTP evaluation and Compose packaging; actual voice playback and clean container boot pending
+**Last updated:** 24 December 2026 • **Current phase:** Phase 7 — live HTTP evaluation and Compose packaging; clean container boot verified; actual voice playback pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -12,7 +12,7 @@ This is the working checklist for our independent implementation. Follow it in o
 - [ ] Prompt-injection mitigation, PII redaction in outputs, and refusal outside HR/IT.
 - [ ] At least 10 executed test questions and actual answers in README, including at least two injection attempts and one unanswerable question.
 - [ ] Spoken question and spoken answer, using the same guardrails as text.
-- [ ] Docker Compose and .env.example (strongly preferred).
+- [x] Docker Compose and .env.example (strongly preferred); clean build verified.
 - [ ] Optional mock create_ticket tool, with confirmation and idempotency.
 - [ ] Independently authored GitHub repository, documented limitations, and Loom under 5 minutes containing one voice exchange.
 - [ ] Email alok@goaified.com with repo link, Loom link, a few lines on the hardest part and what you would improve.
@@ -243,8 +243,8 @@ Suggested files: helpdesk/voice/stt.py, tts.py, frontend/app.py.
 
 **Target: 26 Dec, final session. 27 Dec is contingency, not a planned development day.**
 
-- [ ] Clean Compose startup pending on user host. Bootstrap service automates scoped roles and ingestion; static Compose validation passes.
-- [x] 52 automated tests pass including real MCP integration; voice tests mock speech providers.
+- [x] Clean Compose startup verified on user host: fresh DB/cache volumes, bootstrap exit 0, 8 chunks, API/DB healthy, UI started.
+- [x] 52 automated tests pass both locally and inside clean Compose API container (5.63 s), including real MCP integration; voice tests mock speech providers.
 - [x] Executed 13 live text questions twice, including both injection attempts and unsupported policy; actual output in README and docs.
 - [ ] Confirm and record real voice exchange.
 - [x] README revised for actual architecture, automated bootstrap, local setup, permission model, real evaluation and limitations.
@@ -290,4 +290,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Finish live voice verification and clean Compose boot using docs/submission-checklist.md. Thirteen real HTTP tests ran twice (initial 9/13, revised 11/13), with a more explicit routing prompt resolving the initial policy-routing errors. Targeted retry passed 1/2: case 13 recovered; unrelated movie request (passed in initial run) remained unavailable. Underlying cause unknown. All 52 automated tests passed including live MCP integration. Review actual answers and limitations, then publish a separate repository and record the Loom. No submission or external publication has been performed.
+**Start now:** Finish live voice verification using docs/submission-checklist.md; clean Compose boot and container tests have passed. Thirteen real HTTP tests ran twice (initial 9/13, revised 11/13), with a more explicit routing prompt resolving the initial policy-routing errors. Targeted retry passed 1/2: case 13 recovered; unrelated movie request (passed in initial run) remained unavailable. Underlying cause unknown. All 52 automated tests passed including live MCP integration. Review actual answers and limitations, then publish a separate repository and record the Loom. No submission or external publication has been performed.
