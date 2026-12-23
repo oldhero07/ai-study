@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 23 December 2026 • **Current phase:** Phase 2 — retrieval verified, answer generation pending
+**Last updated:** 23 December 2026 • **Current phase:** Phase 2 — retrieval verified; extractive grounded-answer prototype implemented, Groq live test pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -150,7 +150,7 @@ Learn: document chunking, embedding dimensions, cosine distance, metadata, retri
 - [x] Nine retrieval questions executed: six supported, three unsupported. Top-1 and top-3: 6/6 on supported questions.
 - [x] Observed overlap: lowest relevant score 0.6094, highest unsupported top score 0.6468; a threshold alone is inadequate.
 - [ ] Implement evidence sufficiency checks using actual retrieved content.
-- [ ] Build answer generation with actual source metadata, explicit abstention, and a citation validator.
+- [ ] Extractive answer prototype and citation/abstention tests implemented; live Groq evidence selection pending API key.
 - [ ] Add tests for deterministic chunk IDs, idempotency, expected top results, no evidence and citation mismatch.
 
 Suggested files: helpdesk/rag/ingest.py, embeddings.py, retriever.py, citations.py.
@@ -283,4 +283,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Phase 2 — inspect `uv run python -m helpdesk.rag.evaluate`, then implement grounded answer generation and citation validation. Local Python connects via Docker loopback port 5433. Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
+**Start now:** Phase 2 — add Groq key in local .env and run `uv run python -m helpdesk.rag.answer "How many annual leave days do I get?"` plus an unsupported policy question. Local Python connects via Docker loopback port 5433. Do not read whole courses before beginning; use the specific reference at the task where it becomes necessary.
