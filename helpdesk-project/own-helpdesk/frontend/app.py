@@ -1,5 +1,6 @@
-"""Streamlit text interface for fictional employee support."""
+"""Streamlit text and voice interface for fictional employee support."""
 
+import base64
 import os
 import httpx
 import streamlit as st
@@ -9,7 +10,7 @@ st.title("Employee Helpdesk")
 st.caption("HR & IT policies · Authorized employee records")
 API = os.getenv("API_BASE_URL", "http://localhost:8000")
 
-for key, value in (("token", None), ("employee", None), ("messages", [])):
+for key, value in (("token", None), ("employee", None), ("messages", []), ("voice_key", 0)):
     if key not in st.session_state:
         st.session_state[key] = value
 
@@ -20,6 +21,10 @@ def headers() -> dict:
 
 def show_answer(item: dict) -> None:
     st.write(item["answer"])
+    if item.get("audio_base64"):
+        st.audio(base64.b64decode(item["audio_base64"]), format="audio/wav")
+    elif item.get("voice_status") == "text_only":
+        st.caption("Speech playback unavailable; the text answer is still available.")
     if item.get("sources"):
         with st.expander("Policy sources"):
             for source in item["sources"]:
@@ -46,6 +51,7 @@ with st.sidebar:
             st.session_state.token = None
             st.session_state.employee = None
             st.session_state.messages = []
+            st.session_state.voice_key += 1
             st.rerun()
     else:
         st.caption("Synthetic identities only. Not real employee authentication.")
@@ -78,6 +84,37 @@ for item in st.session_state.messages:
             show_answer(item)
         else:
             st.write(item["answer"])
+
+with st.expander("Ask by voice"):
+    st.caption("Record up to 30 seconds. Use fictional data only: audio is sent to Gemini for transcription.")
+    recording = st.audio_input("Record your question", key=f"recording_{st.session_state.voice_key}")
+    if st.button("Send voice question", disabled=recording is None):
+        with st.spinner("Transcribing, checking policies, and preparing speech..."):
+            try:
+                response = httpx.post(
+                    f"{API}/voice", headers=headers(),
+                    files={"audio": ("recording.wav", recording.getvalue(), "audio/wav")},
+                    timeout=200,
+                )
+                if response.status_code == 401:
+                    st.session_state.token = None
+                    st.session_state.employee = None
+                    st.session_state.messages = []
+                    st.session_state.voice_key += 1
+                    st.rerun()
+                if response.status_code in (400, 413, 422, 503):
+                    st.error(response.json().get("detail", "Could not process recording."))
+                else:
+                    response.raise_for_status()
+                    result = response.json()
+                    st.session_state.messages.extend([
+                        {"role": "user", "answer": result["transcript"]},
+                        {"role": "assistant", **result},
+                    ])
+                    st.session_state.voice_key += 1
+                    st.rerun()
+            except (httpx.HTTPError, ValueError, KeyError):
+                st.error("Voice request unavailable. Try typing your question.")
 
 if question := st.chat_input("Ask an HR or IT question", max_chars=4000):
     from helpdesk.security.intake import redact

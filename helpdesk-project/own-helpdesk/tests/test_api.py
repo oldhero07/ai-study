@@ -5,7 +5,7 @@ import helpdesk.api as api
 def test_health_reports_text_endpoint_not_provider_probe():
     response = TestClient(api.app).get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "stage": "text-agent", "text_chat_enabled": True}
+    assert response.json() == {"status": "ok", "stage": "voice-agent", "text_chat_enabled": True, "voice_chat_enabled": True}
 
 
 def test_chat_requires_session():
