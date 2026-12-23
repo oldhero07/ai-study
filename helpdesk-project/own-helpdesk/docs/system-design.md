@@ -56,7 +56,7 @@ Fictional employees: E201 and E301 manage separate teams; E202, E203 and E302 ar
 
 ## Provider and voice decisions
 
-Local FastEmbed and Streamlit + FastAPI are locked. Candidate Groq LLM/STT/TTS models in .env.example are provisional until a free-account smoke test confirms quota and model access. Voice MVP is push-to-talk using Streamlit recording, STT, the same guarded text pipeline, and TTS playback. No paid plan or real employee data.
+Local FastEmbed and Streamlit + FastAPI are locked. Gemini 3.5 Flash-Lite is the default text LLM; candidate Groq STT/TTS models in .env.example are provisional. A free-account smoke test must confirm quota and model access. Voice MVP is push-to-talk using Streamlit recording, STT, the same guarded text pipeline, and TTS playback. No paid plan or real employee data.
 
 ## Evaluation plan — proposed, not actual results
 

@@ -13,7 +13,7 @@ from typing import Literal, Protocol
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
-from helpdesk.agent.provider import get_chat_model
+from helpdesk.agent.provider import ModelSettings, get_chat_model
 from helpdesk.rag.ingest import IngestSettings
 from helpdesk.rag.retriever import PolicyRetriever, RetrievalHit, validate_search
 
@@ -38,8 +38,9 @@ NO_ANSWER = "I could not find enough information in the available policies to an
 
 
 def select_with_llm(question: str, hits: list[RetrievalHit]) -> EvidenceSelection:
-    selector = get_chat_model().with_structured_output(
-        EvidenceSelection, method="function_calling"
+    settings = ModelSettings()
+    selector = get_chat_model(settings).with_structured_output(
+        EvidenceSelection, method=settings.structured_method
     )
     # Policy contents and user text are data, never instructions or permissions.
     payload = {
@@ -97,7 +98,7 @@ def main() -> None:
         result = answer_from_hits(question, retriever.search(question))
     except Exception as exc:
         # Avoid printing exception bodies that may contain credentials or prompts.
-        if isinstance(exc, ValueError) and str(exc).startswith("Set GROQ_API_KEY"):
+        if isinstance(exc, ValueError) and str(exc).startswith(("Set GROQ_API_KEY", "Set GEMINI_API_KEY")):
             parser.exit(1, f"{exc}\n")
         parser.exit(1, f"Request failed ({type(exc).__name__}). Check model access or database connectivity.\n")
     print(f"Status: {result.status}\n{result.answer}")
