@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 23 December 2026 • **Current phase:** Phase 3 — MCP leave lookup and authorization verified; agent integration next
+**Last updated:** 24 December 2026 • **Current phase:** Phase 4 — graph implemented and mocked routing tests passed; live Gemini graph checks pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -185,14 +185,14 @@ Suggested files: helpdesk/mcp_tools/server.py, client.py, employee_repository.py
 
 Learn: state, nodes, edges, conditional routing, tool messages, structured output. Revisit Week 9 and LangGraph overview.
 
-- [ ] Define graph state: trusted identity, sanitized question, channel, intent, results, accepted sources, status and bounded step count.
-- [ ] Implement policy, employee, combined, unknown and refusal routes. Make intent prediction structured and validate the output.
-- [ ] Wrap RAG and MCP tools in adapters; don't pass raw database access to the model.
+- [x] Define graph state for trusted identity, sanitized text, route, results, status and citations; voice channel pending.
+- [x] Policy, employee, combined, clarify and refusal paths implemented; structured intent output used.
+- [x] Connect RAG and MCP adapters, with caller/target kept out of model-generated tool arguments.
 - [ ] Integrate provisional free LLM only after a small tool/structured-output capability test.
 - [ ] Combine policy with employee facts, without promising approval.
 - [ ] Return explicit errors when DB, model or retrieval is unavailable; cap requests, retries and graph steps.
 - [ ] Add POST /chat and connect the Streamlit typed chat to it.
-- [ ] Use a fake LLM for graph tests; real provider smoke tests are separate.
+- [x] Fake model routing tests and live MCP integration suite passed (34 total); real end-to-end Gemini graph smoke tests pending.
 
 Suggested files: helpdesk/agent/state.py, graph.py, prompts.py, provider.py; helpdesk/api.py.
 
@@ -286,4 +286,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Phase 3 — inspect `helpdesk/mcp_tools/server.py`, `client.py` and `setup_db.py`; run the client CLI and `RUN_MCP_INTEGRATION=1 uv run pytest`. Then integrate with LangGraph.
+**Start now:** Phase 4 — run `uv run python -m helpdesk.agent.graph --caller E202 "How many annual leave days do I have left?"`, policy and combined cases, then an unauthorized employee lookup. Verify actual status and result before adding API/session integration.

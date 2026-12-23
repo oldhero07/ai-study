@@ -38,7 +38,6 @@ def get_chat_model(settings: ModelSettings | None = None) -> BaseChatModel:
             model=settings.model_name,
             api_key=key,
             vertexai=False,
-            temperature=0,
             timeout=30,
             max_retries=1,
         )
