@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 24 December 2026 • **Current phase:** Phase 4 — four live graph cases verified, combined retrieval corrected and awaiting re-test; demo text API/UI implemented
+**Last updated:** 24 December 2026 • **Current phase:** Phase 4 — all five live graph cases verified; API and Streamlit started separately, simultaneous connectivity check pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -189,7 +189,7 @@ Learn: state, nodes, edges, conditional routing, tool messages, structured outpu
 - [x] Policy, employee, combined, clarify and refusal paths implemented; structured intent output used.
 - [x] Connect RAG and MCP adapters, with caller/target kept out of model-generated tool arguments.
 - [ ] Integrate provisional free LLM only after a small tool/structured-output capability test.
-- [ ] Combined response initially returned partial. Canonical planned-leave policy query now retrieves the correct section first (0.7618); live Gemini selection re-test pending.
+- [x] Combined response initially returned partial. Canonical planned-leave policy query retrieved the correct section first (0.7618); live Gemini re-test returned balance and planned-absence citation.
 - [ ] Return explicit errors when DB, model or retrieval is unavailable; cap requests, retries and graph steps.
 - [x] Add POST /chat with server-bound synthetic demo session and Streamlit text interface.
 - [ ] Run live UI smoke test and corrected combined query.
@@ -287,4 +287,4 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Re-test combined query with the graph CLI; run `uv run uvicorn helpdesk.api:app --port 8000` and `uv run streamlit run frontend/app.py` in separate terminals. Open localhost:8501, use E202 / E202-demo, and test chat.
+**Start now:** Combined query verified; run `uv run uvicorn helpdesk.api:app --port 8000` and `uv run streamlit run frontend/app.py` in separate terminals. Open localhost:8501, use E202 / E202-demo, and test chat.
