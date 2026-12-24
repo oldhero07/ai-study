@@ -13,7 +13,7 @@ Original GoAified assignment: RAG with actual sources, real MCP/Postgres employe
 - [x] Published only the own-helpdesk project as a separate repo, not the parent ML-Study repository or the friend's code. Audit staged file names, .env exclusion, recordings, DB dumps, caches and keys. No actual API keys in Git history.
 - [x] GitHub API confirms the repository is public; exact remote file list and main commit verified. Link: https://github.com/oldhero07/employee-helpdesk-agent
 
-**Clean-deployment evidence (24 Dec):** fresh volumes, 94.7 s build, bootstrap exit 0, eight policy chunks, DB/API healthy and UI started. In-container MCP-enabled suite: 52 passed in 5.63 s. Live UI/voice exchange still requires verification.
+**Clean-deployment evidence (24 Dec):** fresh volumes, 94.7 s build, bootstrap exit 0, eight policy chunks, DB/API healthy and UI started. In-container MCP-enabled suite: 52 passed in 5.63 s. Live mic input and audible response confirmed by Himesh on 25 Dec; voice quality is a limitation. Initial video recorded and Drive link is viewable, but duration is 6:46: shorten before submitting.
 
 ## Loom plan (target ~4:20, maximum 5 minutes)
 

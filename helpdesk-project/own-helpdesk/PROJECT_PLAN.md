@@ -1,7 +1,7 @@
 # GoAified HR/IT Helpdesk Agent — Build & Learn Plan
 
 **Owner:** Himesh • **Deadline:** 27 December 2026 (time unspecified) • **Target submission:** 26 December  
-**Last updated:** 24 December 2026 • **Current phase:** Phase 7 — live HTTP evaluation and Compose packaging; clean container boot verified; actual voice playback pending
+**Last updated:** 24 December 2026 • **Current phase:** Phase 7 — live HTTP evaluation and Compose packaging; clean container boot and live voice playback verified; video length correction pending
 
 This is the working checklist for our independent implementation. Follow it in order, revisit only the linked sections when blocked, and do not move to the next phase until its checkpoint is demonstrated. Check off tasks only after actually verifying them. All employee records and policies are fictional.
 
@@ -290,9 +290,10 @@ By the end, explain freely:
 - Why does voice use the same processing path rather than a second agent?
 - What exact test demonstrated each requirement? What would you improve?
 
-**Start now:** Finish live voice verification using docs/submission-checklist.md; clean Compose boot and container tests have passed. Thirteen real HTTP tests ran twice (initial 9/13, revised 11/13), with a more explicit routing prompt resolving the initial policy-routing errors. Targeted retry passed 1/2: case 13 recovered; unrelated movie request (passed in initial run) remained unavailable. Underlying cause unknown. All 52 automated tests passed including live MCP integration. Review actual answers and limitations, then publish a separate repository and record the Loom. No submission or external publication has been performed.
+**Start now:** Live voice verification, clean Compose boot and container tests have passed. Initial recorded demo is 6:46; shorten to under five minutes before submission. Thirteen real HTTP tests ran twice (initial 9/13, revised 11/13), with a more explicit routing prompt resolving the initial policy-routing errors. Targeted retry passed 1/2: case 13 recovered; unrelated movie request (passed in initial run) remained unavailable. Underlying cause unknown. All 52 automated tests passed including live MCP integration. Review actual answers and limitations, then publish a separate repository and record the Loom. GitHub publication verified; submission email not sent.
 
 ## GitHub publication (24 Dec 2026)
 
-- [x] Published [oldhero07/employee-helpdesk-agent](https://github.com/oldhero07/employee-helpdesk-agent) as a separate public repository on main. Verified the cleaned public snapshot (47 files, one `Initial commit`, `831babd`). Extra docs were removed from GitHub; the required evaluation answers remain in README. Local notes remain intact. Real .env, caches, friend reference project and internal planning/submission notes were not exported. Publication used a separate clean snapshot, not the parent ML-Study Git history; future local changes must be explicitly synchronized to the published repo.
-- [ ] Confirm live voice (including audible playback), update public README if needed, record Loom, and submit.
+- [x] Published [oldhero07/employee-helpdesk-agent](https://github.com/oldhero07/employee-helpdesk-agent) as a separate public repository on main. Verified the cleaned public snapshot (47 files, one `Initial commit`, `57027e2` after README voice verification update). Extra docs were removed from GitHub; the required evaluation answers remain in README. Local notes remain intact. Real .env, caches, friend reference project and internal planning/submission notes were not exported. Publication used a separate clean snapshot, not the parent ML-Study Git history; future local changes must be explicitly synchronized to the published repo.
+- [x] Live mic input and audible output confirmed by Himesh; public README updated.
+- [ ] Original recording verified as 6:46 and publicly viewable via Drive. Shorten to under 5 minutes, ideally upload to Loom, then send the submission.
