@@ -56,7 +56,7 @@ docker compose down
 
 The database and embedding cache volumes persist across normal shutdowns. Do not delete volumes unless you intend to discard the demo database. Keep development credentials local; if changing DB passwords, use URL-safe characters and align the host and Compose DSNs. Existing database roles retain their original passwords unless deliberately rotated.
 
-**Verification status (24 Dec 2026):** Verified a clean Compose project on macOS Apple Silicon using `docker compose -p helpdesk-verify up --build -d`. Fresh database and model-cache volumes were created; bootstrap exited 0 after provisioning scoped roles and ingesting eight policy chunks. Database and API were healthy, UI started, and all 52 tests passed inside the API container with real MCP integration enabled (5.63 s). Live voice playback still requires manual confirmation.
+**Verification status (24 Dec 2026):** Verified a clean Compose project on macOS Apple Silicon using `docker compose -p helpdesk-verify up --build -d`. Fresh database and model-cache volumes were created; bootstrap exited 0 after provisioning scoped roles and ingesting eight policy chunks. Database and API were healthy, UI started, and all 52 tests passed inside the API container with real MCP integration enabled (5.63 s). Live microphone input and audible spoken replies were subsequently verified on 25 Dec 2026; speech quality is a known limitation.
 
 ## Run locally with uv
 
@@ -105,7 +105,7 @@ Voice: expand **Ask by voice**, allow microphone access, record up to 30 seconds
 
 ## Verification and evaluation
 
-The automated suite has passed 52 tests with the real local PostgreSQL + MCP integration enabled. STT and TTS are mocked in voice tests, so live microphone and audible playback require a separate check. The four basic policy/employee/combined/out-of-scope scenarios were also exercised during development.
+The automated suite has passed 52 tests with the real local PostgreSQL + MCP integration enabled. STT and TTS are mocked in automated voice tests. A separate live microphone and audio playback check passed on 25 Dec 2026. Voice quality and provider availability remain limitations. The four basic policy/employee/combined/out-of-scope scenarios were also exercised during development.
 
 Run the actual HTTP evaluation against an already-running app:
 
